@@ -95,6 +95,8 @@ Validates meta data such as names of tables, views, columns for their existence 
 ### Validate a Statement already parsed:
 
 	Statement statement = ...
-	ValidationContext context = Validation.createValidationContext(new FeatureConfiguration(), Arrays.asList(DatabaseType.POSTGRESQL));
-	Map<ValidationCapability, Set<ValidationException>> errors = Validation.validate(statement, context);
+	ValidationContext context = Validation.createValidationContext(
+		new FeatureConfiguration(), Arrays.asList(DatabaseType.POSTGRESQL));
+	Map<ValidationCapability, Set<ValidationException>> errors = 
+		Validation.validate(statement, context);
                     
