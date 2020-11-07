@@ -6,7 +6,7 @@ The validation framework maps several types of validation, which are implementat
 
 Currently the following implementations exist:
 
-* **ParseCapability**: Checks if a statement can be parsed 
+* **ParseCapability**: Checks if a statement can be parsed (always included with Validation#validate())
 * **FeatureSetValidation**: 
    * **DatabaseType**: Checks if a parsed statement is valid with respect to the supported database syntax
    * **Version**: Checks if a parsed statement is valid with respect to a specific database version. 
@@ -90,3 +90,11 @@ Validates meta data such as names of tables, views, columns for their existence 
     	DatabaseType.POSTGRESQL, 
     	new JdbcDatabaseMetaDataCapability(connection,NamesLookup.LOWERCASE)), sql);
     List<ValidationError> errors = validation.validate();    
+
+    
+### Validate a Statement already parsed:
+
+	Statement statement = ...
+	ValidationContext context = Validation.createValidationContext(new FeatureConfiguration(), Arrays.asList(DatabaseType.POSTGRESQL));
+	Map<ValidationCapability, Set<ValidationException>> errors = Validation.validate(statement, context);
+                    
