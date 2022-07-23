@@ -104,7 +104,7 @@ Validates meta data such as names of tables, views, columns for their existence 
 
 For further development it is important to know that ``Feature`` 's are only constants to describe a feature. 
 This feature must first be grouped for validation:
-* ```Version```: within this group a feature is activated for a certain database version - i.e.; the version supports this feature (e.g. ```PostgresqlVersion```, ```OracleVersion```, ...) For this it must be checked for the individual database to what extent the feature and from which version a feature is supported.
+* ```Version```: within this group a feature is activated for a certain database version - that means the version supports this feature (e.g. ```PostgresqlVersion```, ```OracleVersion```, ...) For this it must be checked against the database-specifications for the individual databases whether the syntax of the feature and from which version a feature is supported.
 * ```FeaturesAllowed```: within this group there are predefined ```FeatureSet```s which restrict the type of SQL statements allowed, e.g. ```FeaturesAllowed.UPDATE``` - all features which are allowed by the JSqlParser for an UPDATE statement (no matter which database).
 * The ```DatabaseType``` includes by default all features of the last version of the database and usually does not need to be adjusted.
 
