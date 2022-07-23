@@ -99,4 +99,18 @@ Validates meta data such as names of tables, views, columns for their existence 
 		new FeatureConfiguration(), Arrays.asList(DatabaseType.POSTGRESQL));
 	Map<ValidationCapability, Set<ValidationException>> errors = 
 		Validation.validate(statement, context);
+		
+### Further development:
+
+For further development it is important to know that ``Feature`` 's are only constants to describe a feature. 
+This feature must first be grouped for validation:
+* ```Version```: within this group a feature is activated for a certain database version - i.e.; the version supports this feature (e.g. ```PostgresqlVersion```, ```OracleVersion```, ...) For this it must be checked for the individual database to what extent the feature and from which version a feature is supported.
+* ```FeaturesAllowed```: within this group there are predefined ```FeatureSet```s which restrict the type of SQL statements allowed, e.g. ```FeaturesAllowed.UPDATE``` - all features which are allowed by the JSqlParser for an UPDATE statement (no matter which database).
+* The ```DatabaseType``` includes by default all features of the last version of the database and usually does not need to be adjusted.
+
+The new constant must of course be checked in the corresponding AbstractValidator implementation:
+For this purpose there are methods which simply need to be passed the new feature as a parameter, (i.e. ```#validateOptionalFeature```, ```#validateFeature```, ... ).
+
+If a new feature also contains metadata like names of tables, views, columns or similar the content must be validated by the appropriate validators, which in turn use the predefined method ``#validateName`` to check metadata against a database catalog. (see also ``NamedObject``)
+		
                     
